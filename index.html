@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13th Month — 不存在的第十三個月</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Nunito:wght@400;600;700;800&display=swap');
+:root{--paper:#fff8e9;--ink:#514b46;--pink:#efb8bd;--mint:#c8d9c6;--blue:#c7d7e8;--yellow:#f4dfa0;--lav:#d9cde8;--accent:#d58c98}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'Nunito','DotGothic16',sans-serif;background-color:#d8d3c8;background-image:radial-gradient(#fff8e955 1px,transparent 1px),linear-gradient(135deg,#e1d9cf,#cfcfc7);background-size:14px 14px,cover;min-height:100vh;position:relative}body:before{content:'';position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 3px);pointer-events:none;opacity:.25}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+.topbar{width:100%;height:260px;margin:0 auto 20px;padding:28px 18px 22px;display:flex;justify-content:center;align-items:center;gap:15px;position:relative;isolation:isolate;overflow:hidden}
+.topbar:before{content:'';position:absolute;inset:0;z-index:-1;background-image:var(--scene-overlay,linear-gradient(180deg,#24344a22 0%,#e6e0d188 100%)),var(--scene-photo,url('https://images.unsplash.com/photo-1595181529806-646dd764ec8f?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000'));background-size:cover;background-position:center 43%;border-bottom:5px solid #f4f0dcaa;box-shadow:inset 0 -16px 25px #607d6640;transition:filter 1.5s ease,background-image 1s ease}
+.topbar:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--stars-opacity,0);background-image:radial-gradient(1px 1px at 8% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 24% 35%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 43% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 66% 24%,#fff 98%,transparent),radial-gradient(1px 1px at 82% 15%,#fff 98%,transparent),radial-gradient(1px 1px at 92% 38%,#fff 98%,transparent);background-size:240px 130px;transition:opacity 1.5s ease}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;padding:19px 44px 17px;background:linear-gradient(135deg,#fff9e9e8,#f7f0dfd9);border:2px solid #fffdf0;border-radius:3px;box-shadow:0 0 0 1px #9daca1,7px 8px 0 #536f7650, inset 0 0 0 1px #d9cbb5;min-width:min(440px,90vw)}
+.brand h1{font-family:'DotGothic16',sans-serif;font-size:clamp(34px,5.2vw,58px);line-height:1.12;letter-spacing:2px;margin:0;color:#53666b;text-shadow:2px 2px #fff}
+.brand p{margin:7px 0 0;font-size:12px;letter-spacing:5px;color:#8b7770}
+.status{position:absolute;right:20px;bottom:15px;font-size:11px;background:#fff8e9d9;border:1px dashed #8e9c91;padding:7px 11px;border-radius:3px;color:#66736d}
+.layout{max-width:1180px;margin:auto;padding:0 18px 35px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px}
+.calendar-shell{background:#fff8e9;border:1px solid #b9aa99;box-shadow:7px 8px 0 #9c918455;border-radius:5px;position:relative;padding:20px 22px 24px}
+.calendar-shell:before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:repeating-linear-gradient(90deg,#d7a4a4 0 12px,#f4d9ce 12px 24px);border-radius:5px 5px 0 0}
+.hangers{display:flex;justify-content:center;gap:36px;margin:1px 0 12px}.hanger{width:14px;height:14px;border:3px solid #9d9388;border-radius:50%;background:#e6dfd2;box-shadow:0 1px 2px #777}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:5px 0 16px}
+.month-title{font-family:'DotGothic16',sans-serif;font-size:25px}.month-title small{font:12px 'Nunito';display:block;color:#a18e80;letter-spacing:2px}
+.nav{display:flex;gap:7px}.soft-btn,.type-btn{border:1px solid #c7b8a7;background:#f8edda;border-radius:4px;padding:7px 11px;box-shadow:0 2px 0 #d6c8b6;font-size:13px}.soft-btn:active,.type-btn:active{transform:translateY(2px);box-shadow:none}
+.type-row{display:flex;align-items:center;gap:6px;margin-bottom:13px}.type-row span{font-size:12px;color:#9a887a;margin-right:4px}.type-btn{padding:5px 12px;background:#fffdf6}.type-btn.active{background:#e9c2c5;border-color:#ce9da1;color:#684e50}
+.weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekdays div{text-align:center;font-size:12px;color:#a18e80;padding:7px 0;border-bottom:1px dashed #d8cbb9}
+.day{min-height:104px;background:#fffdf7;border:1px solid #e4d8c8;border-radius:3px;padding:8px;position:relative;transition:.15s;overflow:hidden}.day:hover{background:#fff7ed;transform:translateY(-2px);box-shadow:0 3px 8px #8b776022}.day.muted{opacity:.35}.day.today{outline:2px solid #d17e8b;outline-offset:-3px;background:#fff0ed}.day.today:after{content:'TODAY';position:absolute;right:5px;top:5px;font-size:8px;letter-spacing:1px;color:#c16f7b}.day-num{font-size:14px;font-weight:800}.day-note{font-size:10px;margin-top:7px;line-height:1.35;color:#84746b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d58c98;margin-right:4px}
+.side{display:flex;flex-direction:column;gap:14px}.panel{background:#fff8e9eF;border:1px solid #b9aa99;border-radius:5px;padding:16px;box-shadow:4px 5px 0 #9c918433}.panel h3{font-family:'DotGothic16';font-size:15px;margin:0 0 12px;border-bottom:1px dashed #c9b9a7;padding-bottom:8px}.panel p{font-size:12px;line-height:1.7;color:#87776c}.big-date{font-family:'DotGothic16';font-size:42px;color:#c47d86;line-height:1}.tiny{font-size:11px;color:#9c8a7c}.action{width:100%;border:1px solid #bda99a;background:#e9c5c7;padding:9px;border-radius:4px;margin-top:8px;font-size:12px;box-shadow:0 2px 0 #c7a4a4}.action.secondary{background:#dce6d8}.event-list{font-size:12px;line-height:1.8;max-height:130px;overflow:auto}.event-item{border-bottom:1px dotted #d6c7b7;padding:4px 0}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#35302c77;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.window{width:min(520px,100%);background:#f8f3e8;border:2px solid #80786f;box-shadow:7px 8px 0 #29252155}.window-bar{background:#8da5a0;color:white;padding:8px 11px;display:flex;justify-content:space-between;font-family:'DotGothic16';font-size:13px}.window-bar button{border:1px solid #e8e5d9;background:#f6eee0;width:22px;height:21px;line-height:15px}.window-content{padding:18px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;margin-bottom:5px;color:#7f7065}.field input,.field textarea,.field select{width:100%;border:1px solid #c9bcae;background:#fffdf8;padding:8px;border-radius:2px;font-size:13px}.field textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.colors{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #b8aa9a}.swatch.selected{box-shadow:0 0 0 2px #655b54}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}.modal-actions button{border:1px solid #a99a8a;padding:7px 13px;background:#eee3d2;border-radius:3px}.popup{position:fixed;z-index:20;right:25px;bottom:25px;width:min(340px,calc(100% - 30px));background:#fff4d9;border:2px solid #81776b;box-shadow:6px 6px 0 #38332c55;display:none}.popup.show{display:block;animation:appear .22s ease-out}.popup-head{background:#c9a7b1;padding:8px 10px;color:#fff;font:12px 'DotGothic16';display:flex;justify-content:space-between}.popup-body{padding:15px;font-size:13px;line-height:1.6}.popup-body button{margin-top:10px;border:1px solid #a99a8a;background:#f5e8ce;padding:6px 12px}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.week-view,.year-view,.day-view{display:none}.week-view .week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.week-cell,.year-card,.day-large{background:#fffdf7;border:1px solid #e4d8c8;padding:12px;min-height:120px}.week-cell strong{display:block;margin-bottom:8px}.year-view{grid-template-columns:repeat(3,1fr);gap:9px}.year-card{min-height:110px}.year-card b{font-family:'DotGothic16';font-size:14px}.mini-month{font-size:10px;color:#9a887a;margin-top:8px;line-height:1.7}.day-large{min-height:300px}.day-large .day-num{font-size:50px;color:#c47d86}.footer{text-align:center;font-size:10px;color:#887d72;padding:16px;letter-spacing:2px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-shell{padding:18px 12px}.day{min-height:82px;padding:6px}.day-note{font-size:9px}.year-view{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.topbar{height:220px;padding:20px 12px}.brand{padding:17px 18px;min-width:0;width:min(100%,390px)}.brand h1{font-size:36px}.brand p{font-size:10px;letter-spacing:3px}.status{right:10px;bottom:8px;font-size:9px}.side{grid-template-columns:1fr 1fr}.day{min-height:66px}.day-num{font-size:12px}.day-note{display:none}.weekdays,.calendar-grid{gap:3px}.calendar-shell{padding:17px 8px}.calendar-grid{gap:3px}.year-view{grid-template-columns:1fr 1fr}.status{align-self:flex-start}}
+
+/* Always-present classic round wall clock */
+.wall-clock{position:relative;flex:0 0 156px;z-index:1;width:156px;padding:10px 10px 8px;background:#b98b5d;border:4px solid #56351f;box-shadow:4px 5px 0 #30201488,inset 0 0 0 2px #dfbd91;border-radius:14px;text-align:center;margin-left:auto}
+.clock-case{width:88px;height:88px;margin:auto;position:relative;border:5px ridge #a18d70;border-radius:50%;background:radial-gradient(circle,#fff9e9 0 62%,#d8c8a9 63% 100%);box-shadow:inset 0 0 0 2px #fdf4df}
+.clock-number{transform: translate(-4px, -11px); position:absolute;color:#3b2416;font-family:Georgia,serif;font-size:15px;font-weight:900;line-height:1;text-shadow:0 0 1px #3b2416}
+.clock-number.n12{left:50%;top:10px}.clock-number.n1{left:70%;top:15px}.clock-number.n2{left:84%;top:29px}.clock-number.n3{left:89%;top:50%}.clock-number.n4{left:84%;top:71%}.clock-number.n5{left:70%;top:85%}.clock-number.n6{left:50%;top:90%}.clock-number.n7{left:30%;top:85%}.clock-number.n8{left:16%;top:71%}.clock-number.n9{left:11%;top:50%}.clock-number.n10{left:16%;top:29%}.clock-number.n11{left:30%;top:15%}
+.clock-hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;background:#594f43;border-radius:4px;z-index:2}
+.clock-hour{width:3px;height:23px;transform:translateX(-50%) rotate(0deg)}
+.clock-minute{width:2px;height:31px;transform:translateX(-50%) rotate(0deg)}
+.clock-second{width:1px;height:34px;background:#b66e72;transform:translateX(-50%) rotate(0deg)}
+.clock-pin{position:absolute;left:50%;top:50%;width:7px;height:7px;background:#806e57;border:1px solid #fff2d7;border-radius:50%;transform:translate(-50%,-50%);z-index:3}
+.clock-caption{font:9px 'DotGothic16';color:#766858;margin-top:5px;letter-spacing:1px}
+.music-panel{background:#fff8e9eF;border:1px solid #b9aa99;border-radius:5px;padding:16px;box-shadow:4px 5px 0 #9c918433}
+.music-panel h3{font-family:'DotGothic16';font-size:15px;margin:0 0 12px;border-bottom:1px dashed #c9b9a7;padding-bottom:8px}
+.music-panel select{width:100%;border:1px solid #c9bcae;background:#fffdf8;padding:7px;font-size:12px;margin:5px 0 8px}
+.music-controls{display:flex;gap:6px;flex-wrap:wrap}
+.music-controls button{flex:1;min-width:62px;border:1px solid #bda99a;background:#dce6d8;padding:7px 5px;border-radius:3px;font-size:11px}
+.music-panel input[type=range]{width:100%;accent-color:#bd8790}
+.music-status{font-size:10px;color:#988779;margin-top:7px}
+@media(max-width:850px){.topbar{align-items:center;flex-wrap:wrap}.wall-clock{margin-left:auto}}
+@media(max-width:520px){.topbar{display:grid;grid-template-columns:1fr auto;align-items:center}.brand{grid-column:1}.status{grid-column:1/-1;grid-row:2}.wall-clock{grid-column:2;grid-row:1;transform:scale(.9);transform-origin:center;margin:0}.music-panel{grid-column:1/-1}}
+
+
+/* Reminder redesign: warm yellow memo paper, vintage brown details (no pink) */
+#reminderModal .window{
+  background:#fff0a8;
+  border:2px solid #80602f;
+  box-shadow:8px 9px 0 #49351f55, inset 0 0 0 3px #f8d978;
+  border-radius:3px;
+}
+#reminderModal .window-bar{
+  background:#b8873e;
+  color:#fff9e8;
+  border-bottom:2px solid #80602f;
+}
+#reminderModal .window-content{
+  background:repeating-linear-gradient(to bottom,#fff3b8 0 27px,#e6cc7d 28px,#fff3b8 29px);
+}
+#reminderModal .field label{color:#725126;font-weight:800}
+#reminderModal .field input,
+#reminderModal .field textarea,
+#reminderModal .field select{
+  background:#fff9d9;
+  border:1px solid #b89554;
+  border-radius:2px;
+}
+#reminderModal .modal-actions button{
+  background:#e6c66e !important;
+  border:1px solid #8d6a32;
+  color:#49351f;
+}
+#reminderModal #saveReminder{background:#b6c49a !important}
+#popup{
+  background:#fff0a8;
+  border:2px solid #80602f;
+  box-shadow:7px 7px 0 #49351f55, inset 0 0 0 2px #f8d978;
+  border-radius:2px;
+}
+#popup .popup-head{
+  background:#b8873e;
+  color:#fff9e8;
+  border-bottom:2px solid #80602f;
+}
+#popup .popup-body{
+  background:repeating-linear-gradient(to bottom,#fff3b8 0 27px,#e6cc7d 28px,#fff3b8 29px);
+  color:#49351f;
+}
+#popup .popup-body button{
+  background:#e6c66e;
+  border:1px solid #8d6a32;
+  color:#49351f;
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><h1>13th Month</h1><p>不存在的第十三個月</p></div>
+  <div class="status">✦ YOUR LITTLE TIME CAPSULE ✦ <span id="clock"></span><span id="sceneName" style="margin-left:8px;opacity:.75"></span></div>
+  <div class="wall-clock" aria-label="持續顯示的復古圓形掛鐘">
+    <div class="clock-case">
+      <span class="clock-number n12">12</span><span class="clock-number n1">1</span><span class="clock-number n2">2</span><span class="clock-number n3">3</span><span class="clock-number n4">4</span><span class="clock-number n5">5</span><span class="clock-number n6">6</span><span class="clock-number n7">7</span><span class="clock-number n8">8</span><span class="clock-number n9">9</span><span class="clock-number n10">10</span><span class="clock-number n11">11</span>
+      <span class="clock-hand clock-hour" id="clockHour"></span><span class="clock-hand clock-minute" id="clockMinute"></span><span class="clock-hand clock-second" id="clockSecond"></span><span class="clock-pin"></span>
+    </div>
+    <div class="clock-caption">TIME KEEPS TICKING</div>
+  </div>
+</header>
+<main class="layout">
+<section class="calendar-shell">
+  <div class="hangers"><i class="hanger"></i><i class="hanger"></i></div>
+  <div class="cal-head">
+    <div class="month-title" id="heading">MONTH / 2026<small>一點點時間，一點點想像。</small></div>
+    <div class="nav"><button class="soft-btn" id="prev">← 上一頁</button><button class="soft-btn" id="todayBtn">回到今天</button><button class="soft-btn" id="next">下一頁 →</button></div>
+  </div>
+  <div class="type-row"><span>型態 / VIEW</span><button class="type-btn active" data-view="month">月</button><button class="type-btn" data-view="week">週</button><button class="type-btn" data-view="day">日</button><button class="type-btn" data-view="year">年</button></div>
+  <div id="monthView"><div class="weekdays"><div>日 SUN</div><div>一 MON</div><div>二 TUE</div><div>三 WED</div><div>四 THU</div><div>五 FRI</div><div>六 SAT</div></div><div class="calendar-grid" id="calendarGrid"></div></div>
+  <div class="week-view" id="weekView"><div class="week-row" id="weekGrid"></div></div>
+  <div class="day-view" id="dayView"></div>
+  <div class="year-view" id="yearView"></div>
+</section>
+<aside class="side">
+  <section class="panel"><h3>✿ TODAY'S PAGE</h3><div class="big-date" id="todayNum"></div><div id="todayText" class="tiny"></div><p>今天也好好地來到這裡了。把時間留給自己一點點吧。</p></section>
+  <section class="panel"><h3>✉ POST-IT NOTE</h3><div class="event-list" id="eventList">目前還沒有備忘事項。</div><button class="action secondary" id="addNote">＋ 寫下一件小事</button></section>
+  <section class="panel"><h3>⏰ LITTLE REMINDER</h3><p>替未來的自己留一張小紙條。時間到了，它就會來敲敲你的視窗。</p><button class="action" id="openReminder">設定提醒視窗</button><button class="action secondary" id="testReminder">試看彈跳視窗</button></section>
+
+  <section class="music-panel">
+    <h3>♫ LITTLE RADIO / 背景音樂</h3>
+    <p>選一段適合此刻的聲音，讓它陪你慢慢度過時間。</p>
+    <select id="musicTrack" aria-label="選擇背景音樂">
+      <option value="musicbox">Music Box · 八音盒</option>
+      <option value="dream">Cloud Memory · 雲端記憶</option>
+      <option value="pixel">Pixel Rain · 像素雨滴</option>
+      <option value="midnight">Lost Hours · 失落時刻</option>
+    </select>
+    <div class="music-controls">
+      <button id="musicPlay">▶ 播放</button>
+      <button id="musicStop">■ 停止</button>
+      <button id="musicShuffle">⤨ 隨機</button>
+    </div>
+    <label class="tiny" style="display:flex;align-items:center;gap:6px;margin-top:9px"><input type="checkbox" id="musicLoop" checked> 循環播放</label>
+    <label class="tiny" style="display:block;margin-top:8px">音量 / VOLUME</label>
+    <input type="range" id="musicVolume" min="0" max="100" value="22">
+    <div class="music-status" id="musicStatus">尚未播放 · 點擊播放開始</div>
+  </section>
+
+  <section class="panel"><h3>☁ MEMORY STATUS</h3><p>這個小小的時間膠囊會把行程和提醒存在目前的瀏覽器裡。</p><div class="tiny">LOCAL STORAGE · 1999–FOREVER?</div></section>
+</aside>
+</main>
+<div class="footer">MADE OF LITTLE MOMENTS · EST. IN THE 13TH MONTH</div>
+
+<div class="modal-backdrop" id="reminderModal"><div class="window">
+ <div class="window-bar"><span>REMINDER.EXE — NEW MESSAGE</span><button id="closeModal">×</button></div>
+ <div class="window-content">
+  <div class="field"><label>提醒標題 / TITLE</label><input id="rTitle" maxlength="45" placeholder="嘿，未來的我！"></div>
+  <div class="field"><label>提醒內容 / MESSAGE</label><textarea id="rMessage" placeholder="記得喝水，也記得對自己好一點。"></textarea></div>
+  <div class="two"><div class="field"><label>日期</label><input type="date" id="rDate"></div><div class="field"><label>時間</label><input type="time" id="rTime" value="09:00"></div></div>
+  <div class="field"><label>視窗顏色 / WINDOW COLOR</label><div class="colors" id="colors">
+   <button class="swatch selected" data-color="#f8edcf" style="background:#f8edcf"></button><button class="swatch" data-color="#f6dfe1" style="background:#f6dfe1"></button><button class="swatch" data-color="#dce9dc" style="background:#dce9dc"></button><button class="swatch" data-color="#dce6f3" style="background:#dce6f3"></button><button class="swatch" data-color="#e8def1" style="background:#e8def1"></button>
+  </div></div>
+  <div class="two"><div class="field"><label>視窗造型</label><select id="rStyle"><option value="classic">Classic 98</option><option value="soft">Soft Pop-up</option><option value="alert">System Alert</option></select></div><div class="field"><label>音效</label><select id="rSound"><option value="chime">小鈴聲</option><option value="beep">復古嗶聲</option><option value="pop">啵啵聲</option><option value="none">靜音</option></select></div></div>
+  <div class="modal-actions"><button id="cancelReminder">取消</button><button id="saveReminder" style="background:#d7e4d4">儲存提醒 ✓</button></div>
+ </div></div></div>
+<div class="popup" id="popup"><div class="popup-head"><span id="popupTitle">MESSAGE FROM THE FUTURE</span><button id="popupClose" style="border:0;background:transparent;color:white">×</button></div><div class="popup-body" id="popupBody"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date(); let cursor=new Date(now.getFullYear(),now.getMonth(),now.getDate());let view='month';
+let notes=JSON.parse(localStorage.getItem('thirteenthNotes')||'{}');
+let reminders=JSON.parse(localStorage.getItem('thirteenthReminders')||'[]');
+let chosenColor='#f8edcf'; let fired=new Set();
+const pad=n=>String(n).padStart(2,'0'), key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const save=()=>{localStorage.setItem('thirteenthNotes',JSON.stringify(notes));localStorage.setItem('thirteenthReminders',JSON.stringify(reminders));};
+const monthNames=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+function render(){
+ $('heading').innerHTML= view==='year'?`${cursor.getFullYear()}<small>THE WHOLE YEAR, IN YOUR POCKET</small>`:view==='day'?`${cursor.getFullYear()} / ${monthNames[cursor.getMonth()]} / ${cursor.getDate()}<small>ONE DAY AT A TIME</small>`:`${cursor.getFullYear()} / ${monthNames[cursor.getMonth()]}<small>一點點時間，一點點想像。</small>`;
+ ['monthView','weekView','dayView','yearView'].forEach((id,i)=>$(id).style.display=['month','week','day','year'][i]===view?(view==='year'?'grid':'block'):'none');
+ document.querySelectorAll('.type-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ if(view==='month')renderMonth();if(view==='week')renderWeek();if(view==='day')renderDay();if(view==='year')renderYear();renderSide();
+}
+function renderMonth(){
+ const first=new Date(cursor.getFullYear(),cursor.getMonth(),1),start=new Date(first);start.setDate(1-first.getDay());
+ $('calendarGrid').innerHTML='';
+ for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let k=key(d),el=document.createElement('div');el.className='day'+(d.getMonth()!==cursor.getMonth()?' muted':'')+(k===key(now)?' today':'');el.innerHTML=`<span class="day-num">${d.getDate()}</span>`+(notes[k]||[]).slice(0,2).map(n=>`<span class="day-note"><i class="event-dot"></i>${esc(n)}</span>`).join('');el.onclick=()=>{cursor=d;view='day';render()};$('calendarGrid').append(el)}
+}
+function renderWeek(){
+ let s=new Date(cursor);s.setDate(s.getDate()-s.getDay());$('weekGrid').innerHTML='';
+ for(let i=0;i<7;i++){let d=new Date(s);d.setDate(s.getDate()+i);let k=key(d),el=document.createElement('div');el.className='week-cell'+(k===key(now)?' today':'');el.innerHTML=`<strong>${['日','一','二','三','四','五','六'][i]} ${d.getMonth()+1}/${d.getDate()}</strong>`+(notes[k]||[]).map(n=>`<div class="day-note">✦ ${esc(n)}</div>`).join('');el.onclick=()=>{cursor=d;view='day';render()};$('weekGrid').append(el)}
+}
+function renderDay(){let k=key(cursor);$('dayView').innerHTML=`<div class="day-large"><div class="day-num">${cursor.getDate()}</div><div>${cursor.getFullYear()} · ${monthNames[cursor.getMonth()]} · ${['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][cursor.getDay()]}</div><hr style="border:0;border-top:1px dashed #d6c7b7;margin:18px 0"><b>這一天的備忘</b><div style="margin-top:12px">${(notes[k]||[]).map(n=>`<p>✦ ${esc(n)}</p>`).join('')||'<p class="tiny">這一天還空著，留給一個新的可能。</p>'}</div><button class="action secondary" onclick="addNoteFor('${k}')">＋ 新增備忘</button></div>`}
+function renderYear(){let y=cursor.getFullYear();$('yearView').innerHTML='';for(let m=0;m<12;m++){let d=new Date(y,m,1),el=document.createElement('div');el.className='year-card';el.innerHTML=`<b>${monthNames[m]}</b><div class="mini-month">${['日','一','二','三','四','五','六'].join('　')}<br>${Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>i+1).join('　')}</div>`;el.onclick=()=>{cursor=new Date(y,m,1);view='month';render()};$('yearView').append(el)}}
+function renderSide(){$('todayNum').textContent=now.getDate();$('todayText').textContent=`${now.getFullYear()} / ${now.getMonth()+1} / ${now.getDate()} · ${['SUN','MON','TUE','WED','THU','FRI','SAT'][now.getDay()]}`;let all=Object.entries(notes).flatMap(([k,v])=>v.map(n=>({k,n}))).sort((a,b)=>a.k.localeCompare(b.k));$('eventList').innerHTML=all.length?all.slice(0,8).map(x=>`<div class="event-item"><b>${x.k.slice(5)}</b> · ${esc(x.n)}</div>`).join(''):'目前還沒有備忘事項。'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addNoteFor(k){let v=prompt('想替這一天留下什麼？');if(v&&v.trim()){notes[k]=notes[k]||[];notes[k].push(v.trim());save();render()}}
+$('addNote').onclick=()=>addNoteFor(key(cursor));
+document.querySelectorAll('.type-btn').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+function move(n){if(view==='year')cursor.setFullYear(cursor.getFullYear()+n);else if(view==='day')cursor.setDate(cursor.getDate()+n);else if(view==='week')cursor.setDate(cursor.getDate()+7*n);else cursor.setMonth(cursor.getMonth()+n);render()}
+$('todayBtn').onclick=()=>{cursor=new Date(now.getFullYear(),now.getMonth(),now.getDate());render()};
+function updateSky(){const t=new Date(),h=t.getHours(),bar=document.querySelector('.topbar');let photo,overlay,stars=0,label;const photos={dawn:'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=80',day:'https://images.unsplash.com/photo-1595181529806-646dd764ec8f?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000',dusk:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=80',night:'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=80',clocks:'13th_month_midnight_clocks.png'};if(h>=0&&h<6){photo=photos.clocks;overlay='linear-gradient(180deg,#11152d22,#1d214655)';stars=.35;label='THE LOST HOURS';}else if(h>=6&&h<8){photo=photos.dawn;overlay='linear-gradient(180deg,#f7c6a033,#f9d9c033)';label='SOFT MORNING';}else if(h>=8&&h<17){photo=photos.day;overlay='linear-gradient(180deg,#8fc5df08,#f5e6c411)';label='ENDLESS AFTERNOON';}else if(h>=17&&h<19){photo=photos.dusk;overlay='linear-gradient(180deg,#e98d6c22,#f4b68b33)';label='GOLDEN HOUR';}else{photo=photos.night;overlay='linear-gradient(180deg,#17264f55,#29345e44)';stars=.8;label='BLUE HOUR';}bar.style.setProperty('--scene-photo',`url('${photo}')`);bar.style.setProperty('--scene-overlay',overlay);bar.style.setProperty('--stars-opacity',stars);$('clock').textContent=' · '+pad(t.getHours())+':'+pad(t.getMinutes());$('sceneName').textContent=' · '+label;}updateSky();setInterval(updateSky,30000);
+function openModal(){$('reminderModal').classList.add('show');$('rDate').value=key(cursor);$('rTitle').focus()}
+$('openReminder').onclick=openModal;$('closeModal').onclick=$('cancelReminder').onclick=()=>$('reminderModal').classList.remove('show');
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{chosenColor=b.dataset.color;document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('selected',x===b))});
+$('saveReminder').onclick=()=>{let date=$('rDate').value,time=$('rTime').value;if(!date||!time||!$('rMessage').value.trim()){alert('請填寫日期、時間和提醒內容喔！');return}let at=new Date(date+'T'+time);if(at<=new Date()){alert('請選擇未來的時間喔！');return}reminders.push({id:Date.now(),title:$('rTitle').value||'給未來的自己',message:$('rMessage').value,date,time,color:chosenColor,style:$('rStyle').value,sound:$('rSound').value});save();$('reminderModal').classList.remove('show');alert('提醒已收進時間膠囊！請保持網頁開啟。')};
+function showPopup(r){$('popup').style.background=r.color||'#fff4d9';$('popup').style.borderRadius=r.style==='soft'?'15px':r.style==='alert'?'0':'0';$('popupTitle').textContent=r.title||'MESSAGE FROM THE FUTURE';$('popupBody').innerHTML=`${esc(r.message)}<br><button onclick="document.getElementById('popup').classList.remove('show')">我收到了 ♥</button>`;$('popup').classList.add('show');playSound(r.sound)}
+$('popupClose').onclick=()=>$('popup').classList.remove('show');
+function playSound(type){if(!type||type==='none')return;try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type=type==='beep'?'square':'sine';o.frequency.value=type==='pop'?520:type==='beep'?880:660;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.start();o.stop(ctx.currentTime+.36)}catch(e){}}
+$('testReminder').onclick=()=>showPopup({title:'HELLO, YOU!',message:'這是一則來自過去的測試訊息。希望你今天也有好好照顧自己。',color:'#f6dfe1',sound:'chime',style:'classic'});
+function checkReminders(){let t=new Date();reminders.forEach(r=>{let id=String(r.id);if(!fired.has(id)&&r.date===key(t)&&r.time===pad(t.getHours())+':'+pad(t.getMinutes())){fired.add(id);showPopup(r);}})}
+setInterval(checkReminders,10000);render();
+
+// The classic round wall clock stays visible and follows local time.
+function updateAnalogClock(){
+  const d=new Date(),sec=d.getSeconds(),min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
+  $('clockHour').style.transform=`translateX(-50%) rotate(${hr*30}deg)`;
+  $('clockMinute').style.transform=`translateX(-50%) rotate(${min*6}deg)`;
+  $('clockSecond').style.transform=`translateX(-50%) rotate(${sec*6}deg)`;
+}
+updateAnalogClock();setInterval(updateAnalogClock,1000);
+
+// Original Web Audio ambience: no external songs or copyrighted recordings.
+const radio={ctx:null,master:null,timer:null,step:0,playing:false};
+const trackNotes={
+  musicbox:[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46],
+  dream:[261.63,329.63,392,493.88,392,329.63,293.66,392],
+  pixel:[392,523.25,659.25,783.99,659.25,523.25,440,587.33],
+  midnight:[174.61,207.65,261.63,311.13,261.63,207.65,196,233.08]
+};
+function radioTone(freq,when,duration,volume,wave='sine'){
+  const o=radio.ctx.createOscillator(),g=radio.ctx.createGain();
+  o.type=wave;o.frequency.setValueAtTime(freq,when);
+  g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+.08);
+  g.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  o.connect(g);g.connect(radio.master);o.start(when);o.stop(when+duration+.03);
+}
+function radioTick(){
+  if(!radio.playing||!radio.ctx)return;
+  const track=$('musicTrack').value,seq=trackNotes[track],i=radio.step%seq.length,now=radio.ctx.currentTime;
+  const vol=Number($('musicVolume').value)/100;
+  const wave=track==='pixel'?'triangle':'sine';
+  radioTone(seq[i],now,track==='midnight'?1.7:1.15,.045*vol,wave);
+  if(track==='musicbox'||track==='dream'){
+    radioTone(seq[(i+2)%seq.length]*2,now+.16,.55,.018*vol,'sine');
+  }
+  if(track==='midnight'&&i%4===0)radioTone(seq[i]/2,now,.95,.022*vol,'triangle');
+  radio.step++;
+  if(radio.step%seq.length===0&&!$('musicLoop').checked){stopRadio();return;}
+}
+function startRadio(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){$('musicStatus').textContent='此瀏覽器不支援背景音樂';return;}
+  if(!radio.ctx){radio.ctx=new AC();radio.master=radio.ctx.createGain();radio.master.gain.value=.75;radio.master.connect(radio.ctx.destination);}
+  radio.ctx.resume();
+  if(radio.timer)clearInterval(radio.timer);
+  radio.playing=true;radio.step=0;radioTick();radio.timer=setInterval(radioTick,720);
+  $('musicPlay').textContent='Ⅱ 暫停';$('musicStatus').textContent='播放中 · '+$('musicTrack').selectedOptions[0].text;
+}
+function stopRadio(){
+  radio.playing=false;if(radio.timer)clearInterval(radio.timer);radio.timer=null;
+  if(radio.master&&radio.ctx){radio.master.gain.setTargetAtTime(0,radio.ctx.currentTime,.08);}
+  $('musicPlay').textContent='▶ 播放';$('musicStatus').textContent='已停止';
+}
+$('musicPlay').onclick=()=>{
+  if(radio.playing){radio.playing=false;if(radio.timer)clearInterval(radio.timer);radio.timer=null;$('musicPlay').textContent='▶ 播放';$('musicStatus').textContent='已暫停';}
+  else{if(radio.master&&radio.ctx)radio.master.gain.setTargetAtTime(.75,radio.ctx.currentTime,.08);startRadio();}
+};
+$('musicStop').onclick=stopRadio;
+$('musicShuffle').onclick=()=>{
+  const keys=Object.keys(trackNotes),current=$('musicTrack').value;
+  const choices=keys.filter(k=>k!==current),next=choices[Math.floor(Math.random()*choices.length)];
+  $('musicTrack').value=next;
+  if(radio.playing)startRadio();
+  $('musicStatus').textContent=(radio.playing?'播放中 · ':'已選擇 · ')+$('musicTrack').selectedOptions[0].text;
+};
+$('musicTrack').onchange=()=>{if(radio.playing)startRadio();else $('musicStatus').textContent='已選擇 · '+$('musicTrack').selectedOptions[0].text;};
+$('musicVolume').oninput=()=>{if(radio.master&&radio.ctx)radio.master.gain.setTargetAtTime(Number($('musicVolume').value)/100,radio.ctx.currentTime,.08);};
+
+</script>
+</body></html>
